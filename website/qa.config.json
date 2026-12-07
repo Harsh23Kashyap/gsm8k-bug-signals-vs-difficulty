@@ -1,0 +1,17 @@
+{
+  "base": "/study/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-125-bench"],
+  "steps": [
+    {"name": "open a split case", "actions": [{"click": "[data-case-index='2']"}], "expect": [{"count": ["[data-case-index='2'][aria-pressed='true']", 1]}, {"text": ["#ev-rank-gr", "of 792"]}]},
+    {"name": "compare with prediction variance", "actions": [{"select": ["#compare", "prediction_variance"]}], "expect": [{"visible": "#rail-name-prediction_variance"}, {"text": ["#ev-rank-compare", "of 792"]}]},
+    {"name": "next case", "actions": [{"click": "#next"}], "expect": [{"count": ["[data-case-index='3'][aria-pressed='true']", 1]}]},
+    {"name": "open methods", "actions": [{"click": "#more details summary"}], "expect": [{"visible": "#more details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "[data-case-index='9']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

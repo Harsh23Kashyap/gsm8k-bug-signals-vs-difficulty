@@ -1,0 +1,3 @@
+# Structural numbers shown on the site that are not results
+# 4.0: license version in "CC BY 4.0" (unslop credit in Sources and licenses)
+4.0

@@ -1,0 +1,13 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T02:34:41+0530",
+ "files": {
+  "PROTOCOL.md": "76f58b083d388ad4e967e0d097ca005a2d931bacb6220d6f1dca92b179e6f7e4",
+  "environment/requirements.in": "2692eb6c4b888a7dfe46d392d753588a1934bf94e77bc35bf72aaf1f13d61b5b",
+  "environment/requirements.lock.txt": "9b98216b7ff7f1a14411a0e2f381f398298c95dc930ede41aa135cdd3fa3d79a",
+  "scripts/run_baseline.py": "9025905efbd84478fad9672506fcb39ba8437b4f40f08cefe52b5cb72b274706",
+  "scripts/run_extension.py": "a6c8cea1b6abf93725df29f0cd7c980585a0b06d38763b4b9646a5a21c98ca3e",
+  "src/fbsignals.py": "dbb9dcc3bf142ef930fd12de3c9ac5747eaa9997e3b9a290c10022f2044a91d3",
+  "tests/test_fbsignals.py": "0e47fa21545d4a413f6f6ceaf37984049ec0799463005d671ebb9d11c84e8084"
+ }
+}

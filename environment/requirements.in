@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+statsmodels
+pyrelimri==2.2.3
+pyarrow
+pytest

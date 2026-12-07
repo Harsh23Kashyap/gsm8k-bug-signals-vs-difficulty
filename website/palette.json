@@ -1,0 +1,220 @@
+{
+ "pairs": [
+  {
+   "name": "light: primary text on page",
+   "fg": "#1f1d1a",
+   "bg": "#faf8f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on page",
+   "fg": "#4a463f",
+   "bg": "#faf8f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on page",
+   "fg": "#625d54",
+   "bg": "#faf8f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary text on surface",
+   "fg": "#1f1d1a",
+   "bg": "#f2efe7",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on surface",
+   "fg": "#4a463f",
+   "bg": "#f2efe7",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on surface",
+   "fg": "#625d54",
+   "bg": "#f2efe7",
+   "kind": "text"
+  },
+  {
+   "name": "light: text on highlighter",
+   "fg": "#1f1d1a",
+   "bg": "#e6b400",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent ink text on page",
+   "fg": "#6e5300",
+   "bg": "#faf8f3",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent ink text on surface",
+   "fg": "#6e5300",
+   "bg": "#f2efe7",
+   "kind": "text"
+  },
+  {
+   "name": "light: button text on primary button",
+   "fg": "#faf8f3",
+   "bg": "#1f1d1a",
+   "kind": "text"
+  },
+  {
+   "name": "light: invalid tick on page",
+   "fg": "#1f1d1a",
+   "bg": "#faf8f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light: selected marker on page",
+   "fg": "#6e5300",
+   "bg": "#faf8f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light: selected marker on highlighter",
+   "fg": "#1f1d1a",
+   "bg": "#e6b400",
+   "kind": "ui"
+  },
+  {
+   "name": "light: control border on page",
+   "fg": "#625d54",
+   "bg": "#faf8f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on page",
+   "fg": "#1f1d1a",
+   "bg": "#faf8f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on highlighter",
+   "fg": "#1f1d1a",
+   "bg": "#e6b400",
+   "kind": "ui"
+  },
+  {
+   "name": "light: chart interval on surface",
+   "fg": "#4a463f",
+   "bg": "#f2efe7",
+   "kind": "ui"
+  },
+  {
+   "name": "light: chart primary row on surface",
+   "fg": "#6e5300",
+   "bg": "#f2efe7",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: primary text on page",
+   "fg": "#eeebe3",
+   "bg": "#171614",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on page",
+   "fg": "#c4beb2",
+   "bg": "#171614",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on page",
+   "fg": "#9e978a",
+   "bg": "#171614",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary text on surface",
+   "fg": "#eeebe3",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on surface",
+   "fg": "#c4beb2",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on surface",
+   "fg": "#9e978a",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text on highlighter",
+   "fg": "#171614",
+   "bg": "#e6b400",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent ink text on page",
+   "fg": "#e6b400",
+   "bg": "#171614",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent ink text on surface",
+   "fg": "#e6b400",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: button text on primary button",
+   "fg": "#171614",
+   "bg": "#eeebe3",
+   "kind": "text"
+  },
+  {
+   "name": "dark: invalid tick on page",
+   "fg": "#eeebe3",
+   "bg": "#171614",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: selected marker on page",
+   "fg": "#e6b400",
+   "bg": "#171614",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: selected marker on highlighter",
+   "fg": "#171614",
+   "bg": "#e6b400",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: control border on page",
+   "fg": "#9e978a",
+   "bg": "#171614",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on page",
+   "fg": "#eeebe3",
+   "bg": "#171614",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on highlighter",
+   "fg": "#171614",
+   "bg": "#e6b400",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: chart interval on surface",
+   "fg": "#c4beb2",
+   "bg": "#201f1c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: chart primary row on surface",
+   "fg": "#e6b400",
+   "bg": "#201f1c",
+   "kind": "ui"
+  }
+ ]
+}

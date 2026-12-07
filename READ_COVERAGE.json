@@ -1,0 +1,142 @@
+{
+  "paper": {
+    "title": "Fantastic Bugs and Where to Find Them in AI Benchmarks",
+    "version": "arXiv 2511.16842v1",
+    "url": "https://arxiv.org/abs/2511.16842v1",
+    "pdf_sha256": "ce47855e80880a034152c7511e39798637ad744bfd244d0e6f0ced6ed1cf8e8f"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 Measurement-Theoretic Signals for Benchmark Revision",
+    "4 Experiments (setup and metrics)",
+    "4.1 Measurement-theoretic Signals Can Effectively Detect Problematic Items",
+    "Figure 1 (left and right)",
+    "Figure 2 (a to d)",
+    "Table 1",
+    "4.2 Measurement-theoretic Signals Support Expert Identifying Invalid Items (opening, page 7)",
+    "4.3 Accelerate Benchmark Revision via Language Model Judge",
+    "5 Conclusion, Limitations, and Future Directions"
+  ],
+  "pages_total": 31,
+  "pages_read": 8,
+  "pages_skimmed": 23,
+  "pages_read_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10
+  ],
+  "pages_skimmed_list": [
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "figures_total": 6,
+  "figures_inspected": [
+    "Figure 1, page 6, inspected as an image at 220 dpi",
+    "Figure 2, page 7, inspected as an image at 220 dpi",
+    "Table 1, page 7, read as text and as an image"
+  ],
+  "figures_not_inspected": [
+    "Figure 3, page 10, LLM-judge procedure diagram, caption read only",
+    "Figure 4, page 14, appendix, caption seen while skimming",
+    "Table 2, page 14, appendix, caption seen while skimming"
+  ],
+  "code": {
+    "repo": "https://github.com/sangttruong/fantastic-bugs",
+    "commit": "cf7f9a822ba18bf670802685021d470df53832df",
+    "license": "MIT",
+    "files_read": [
+      {
+        "path": "LICENSE",
+        "lines": 22
+      },
+      {
+        "path": "requirements.txt",
+        "lines": 20
+      },
+      {
+        "path": "src/config.py",
+        "lines": 47
+      },
+      {
+        "path": "scripts/run_analysis.py",
+        "lines": 20
+      },
+      {
+        "path": "src/metrics.py",
+        "lines": 267
+      },
+      {
+        "path": "src/analyze.py",
+        "lines": 255
+      },
+      {
+        "path": "scripts/generate_figures.py (lines 1 to 125: precision_at_k, sensitivity and test-taker figure functions)",
+        "lines": 125
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "src/llm_judge.py",
+      "reason": "LLM-judge path (Section 4.3) needs a paid API; not reproduced"
+    },
+    {
+      "path": "scripts/run_llm_judge.py",
+      "reason": "LLM-judge path; not reproduced"
+    },
+    {
+      "path": "scripts/data_preparation/",
+      "reason": "builds the released matrices from HELM; the released matrix is used instead"
+    },
+    {
+      "path": "tests/",
+      "reason": "not needed to choose the paper; read in the execution stage if used"
+    },
+    {
+      "path": "pages 8, 9 and 11 to 31",
+      "reason": "skimmed: Section 4.2 expert review details, references, appendices (datasets and models, invalid question displays, LLM-judge prompt) and the NeurIPS checklist; nothing is claimed from them"
+    },
+    {
+      "path": "scripts/generate_figures.py lines 126 to 269",
+      "reason": "organization, model size and release date figures (Figure 2(b) to (d)); not the primary result"
+    }
+  ],
+  "open_questions": [
+    "License of the GSM8K-Platinum labels bundled in the response matrix was not checked.",
+    "The paper reports a one-minute runtime per benchmark of about 1,000 questions without naming the hardware; local runtime is unrun.",
+    "Figure 2(a) values are read off the plot (about 0.62 to 0.66 at 90 LLMs, about 0.21 to 0.26 at about 9 LLMs); the paper gives no table of these values.",
+    "Whether the released pickle opcodes reference only pandas and numpy globals is unchecked; inspect with pickletools before loading.",
+    "Appendix A (Summary of Datasets and Models) was skimmed, not read; per its caption, Figure 4 marks which LLM answered which benchmark. The model list behind the 90 GSM8K rows is unchecked.",
+    "In src/analyze.py the 'fleiss_kappa' column holds one benchmark-level value repeated for every item, so the Fleiss' kappa baseline curve in Figure 1 (left) follows the sort order of a constant column; check how pandas orders ties before comparing curves.",
+    "scripts/generate_figures.py renders with usetex=True, which needs a LaTeX install; plots may need usetex off locally."
+  ]
+}

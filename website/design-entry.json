@@ -1,0 +1,9 @@
+{
+ "slug": "study-125",
+ "institution": "Stanford",
+ "area": "AI benchmark quality: flagging invalid benchmark items from LLM response patterns",
+ "accent": "#e6b400",
+ "type_pairing": "Cochin headings / PT Sans text, labels and controls / Menlo item ids, ranks and figures (system stacks)",
+ "archetype": "item review sheet split: question, paper result and our finding beside one saved held-out item on two highlighter rails, then the paper half beside our half under setting-named headings, then a review bench with split-case list, compare picker, evidence sheet, step-through and export, one four-row AUROC difference chart against the 0.07 tie margin, then closed disclosures",
+ "signature": "highlighter swipe: the first 119 of 792 held-out GSM8K items a reviewer reads at a 15% budget, swiped yellow on a rail per ranking, each GSM8K-Platinum invalid item an ink tick"
+}

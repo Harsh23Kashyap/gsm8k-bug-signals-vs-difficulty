@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Is the bug signal more than difficulty? A GSM8K check of Fantastic Bugs</title>
+  <meta name="description" content="An independent check of whether the response-pattern signals in Fantastic Bugs and Where to Find Them in AI Benchmarks find invalid GSM8K items better than proportion correct.">
+  <meta name="color-scheme" content="light dark">
+  <script type="module" crossorigin src="/gsm8k-bug-signals-vs-difficulty/assets/main-DlsoHv7o.js"></script>
+  <link rel="stylesheet" crossorigin href="/gsm8k-bug-signals-vs-difficulty/assets/main-CCPFIpcf.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p>A study of <cite>Fantastic Bugs and Where to Find Them in AI Benchmarks</cite> (NeurIPS 2025)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing or not readable, so the review bench and the chart are not shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <section class="first" aria-labelledby="question">
+      <div class="lede">
+        <h1 id="question">On GSM8K, is the paper's bug signal more than question difficulty?</h1>
+        <p class="lead">The paper ranks benchmark questions by how 90 LLMs answer them, so a reviewer reads the most suspicious questions first. On GSM8K its signals found invalid questions faster than its two baselines.</p>
+        <h2 class="label-h" id="result-h">Held-out result: 792 GSM8K items, 66 invalid</h2>
+        <p class="finding">On 792 held-out GSM8K items (66 marked invalid by GSM8K-Platinum), the Gaussian Rank Mean of the paper's three signals reached an AUROC of 0.834 against 0.799 for proportion correct, a difference of 0.035 (95% interval -0.016 to 0.089).</p>
+        <p class="verdict">By the rules registered before the run, the result is inconclusive: the 95% interval includes 0, so the target was missed, and the 90% interval (-0.008 to 0.081) reaches past the 0.07 tie margin.</p>
+        <p><a class="action" href="#bench">Open the 13 items the two rankings split</a></p>
+      </div>
+      <figure class="saved" id="saved-case" aria-labelledby="saved-title">
+        <figcaption id="saved-title" class="saved-title">One saved held-out item</figcaption>
+        <div id="saved-body" class="saved-body"></div>
+      </figure>
+    </section>
+
+    <div class="halves">
+    <section class="half" id="paper" aria-labelledby="paper-h">
+      <h2 id="paper-h">The paper, on GSM8K: 90 LLMs and 997 items</h2>
+      <p>Broken benchmark questions, such as a wrong answer key, are slow to find by hand. The paper scores each question by how well its right and wrong answers fit the rest of the test, and a reviewer reads the lowest scores first.</p>
+      <h3>What we reproduced, on a 205-item development slice</h3>
+      <p>On the 205-item development slice (22 invalid), each signal and the Gaussian Rank Mean found 12 of 22 invalid items at 15% inspected, against 3 of 22 for prediction variance and 2 of 22 for Fleiss' kappa.</p>
+      <p>That is the paper's ordering, within the tolerance we set before the run.</p>
+      <details>
+        <summary>Reproduction, full matrix and released values</summary>
+        <p>The three statistics are tetrachoric correlation with the other questions, item scalability and item-total correlation. The Gaussian Rank Mean combines them into one score. GSM8K-Platinum's labels say which questions are invalid, 88 of the 997 here. In the paper's Figure 1 (left), the three signals and their combination find invalid questions faster than prediction variance and Fleiss' kappa.</p>
+        <p>The released-value check could not be run: all 16 released GSM8K tetrachoric values are empty (NaN) at the dataset revision used.</p>
+      </details>
+    </section>
+
+    <section class="half" id="study" aria-labelledby="study-h">
+      <h2 id="study-h">Our study, on 792 held-out items: is it difficulty?</h2>
+      <p>Questions with a wrong key or two readings also tend to look hard. So we compared the paper's score with a control it does not use, proportion correct, on items whose labels were read only after the rules were registered.</p>
+      <figure class="chart" aria-labelledby="chart-title">
+        <figcaption id="chart-title">AUROC difference against proportion correct, 792 held-out items, with 95% intervals. Solid rule: 0. Dotted rule: the 0.07 tie margin.</figcaption>
+        <ol id="chart-rows" class="chart-rows"></ol>
+      </figure>
+      <details>
+        <summary>Held-out, precision floor and single signals</summary>
+        <p>The result is not below the precision floor: the 95% half-width is 0.052 against a floor of 0.07, and the point estimate is below the 0.088 minimum detectable difference planned for 792 items at 80% power.</p>
+        <p>Single signals minus proportion correct: tetrachoric correlation 0.045 (95% interval -0.0003 to 0.093), scalability 0.027 (-0.026 to 0.082), item-total correlation 0.024 (-0.029 to 0.082); no 95% interval lies above 0.</p>
+      </details>
+      <details>
+        <summary>Held-out, with difficulty removed</summary>
+        <p>With a label-free cubic fit on logit difficulty removed, the Gaussian Rank Mean still separated invalid from valid items: AUROC 0.622 (95% interval 0.551 to 0.695).</p>
+        <p>The registered rules do not join this check to the result above, so the two are reported apart and the difference is not called a gain.</p>
+      </details>
+      <details>
+        <summary>Held-out, 15% budget (119 of 792)</summary>
+        <p>At 15% of the held-out items inspected (119 of 792), the Gaussian Rank Mean found 40 of 66 invalid items, proportion correct 35 of 66, prediction variance 14 of 66 and Fleiss' kappa 18 of 66.</p>
+        <p>At that budget, 9 invalid items were found only by the Gaussian Rank Mean and 4 only by proportion correct (13 discordant, exact McNemar p 0.267).</p>
+      </details>
+      <details>
+        <summary>Held-out, first 40 items read</summary>
+        <p>Precision@40 was 26 of 40 for the Gaussian Rank Mean and 24 of 40 for proportion correct.</p>
+      </details>
+    </section>
+    </div>
+
+    <section class="bench-section" id="bench" aria-labelledby="bench-h">
+      <h2 id="bench-h">Review bench, 13 held-out items</h2>
+      <p>With 119 of 792 items read, 9 invalid items are found only in Gaussian Rank Mean order and 4 only in proportion correct order. Open one, compare rankings and export a review slip.</p>
+      <details id="bench-details" class="bench-details">
+        <summary>Open the review bench</summary>
+        <div id="app" hidden></div>
+      </details>
+    </section>
+
+    <section class="more" id="more" aria-labelledby="more-h">
+      <h2 id="more-h">Methods and sources</h2>
+      <details>
+        <summary>Methods and data, full GSM8K matrix</summary>
+        <p>Data: 90 HELM LLMs answering 997 GSM8K items, 88 of them marked invalid by GSM8K-Platinum; the sealed run took 6.633 s in one CPU process.</p>
+        <p>Scores are computed once on the whole answer matrix and read no labels. A salted hash of each question's text puts it in the development slice or the held-out cohort. AUROC is the chance that an invalid item scores lower than a valid one. Intervals come from paired bootstrap resamples of the held-out items.</p>
+      </details>
+      <details>
+        <summary>Limits of the held-out comparison</summary>
+        <p>The GSM8K-Platinum labels cover ambiguous questions and wrong answer keys only; the paper calls this a narrow and biased subset of invalid items. Both defects tend to make a question look hard, which favors the difficulty control. Only one benchmark is tested. The item is the unit of analysis, and no clustering by model is modeled.</p>
+        <p>Prediction variance reached an AUROC of 0.495 and Fleiss' kappa exactly 0.5; in the released code Fleiss' kappa is one number for the whole matrix, so as a ranking it is file order.</p>
+      </details>
+      <details>
+        <summary>Evidence and checks, held-out run</summary>
+        <p>A separately written validator recomputed the results from the item-level output: 78 of 78 checks passed and 9 of 9 planted corruptions were rejected.</p>
+        <p>A clean rerun matched 86 of 86 result fields, and the item-level output file was byte identical.</p>
+        <p>With bootstrap seed 1 the 95% interval was -0.018 to 0.090, within 0.01 of seed 0.</p>
+        <p>Labels used on this page: actual local execution for the results, separately implemented local validation for the validator, clean rerun for the rerun.</p>
+      </details>
+      <details>
+        <summary>Not run</summary>
+        <p>Not run: Figure 2(a), Precision@50 against LLM pool size; a released-value replay on a benchmark with non-empty values; the license of the GSM8K-Platinum labels; whether Vendrow et al. (2025) report a difficulty-only ranking.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Truong, Tu, Hardy and others, <a href="https://arxiv.org/abs/2511.16842v1">Fantastic Bugs and Where to Find Them in AI Benchmarks</a>, NeurIPS 2025 Datasets and Benchmarks Track.</li>
+          <li>Code: <a href="https://github.com/sangttruong/fantastic-bugs">sangttruong/fantastic-bugs</a> at commit cf7f9a8, MIT License. This study reimplements the statistical path and copies no upstream code into the site.</li>
+          <li>Data: <a href="https://huggingface.co/datasets/stair-lab/fantastic-bugs">stair-lab/fantastic-bugs</a> at revision f352dfc, dataset card license MIT. GSM8K is listed as MIT in the paper's Table 1; the license of the GSM8K-Platinum labels was not checked.</li>
+          <li>Design method: unslop by Damir Sokolovsky, CC BY 4.0, used for the design review of this page.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Fantastic Bugs and Where to Find Them in AI Benchmarks; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/gsm8k-bug-signals-vs-difficulty">Source and supplied research evidence</a></p></body>
+</html>

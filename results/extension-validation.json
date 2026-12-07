@@ -1,0 +1,523 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/eval_items.csv": "8fb89a72f6a56174fe6220662430b16c453db8b24ef2ecec96f8ffe07e75bcfa",
+  "results/extension/extension.json": "ff774300d5fc512d055e4204d08515215a3192eb17b28f26bc4c2a7574709288",
+  "results/baseline-run2/scores_no_labels.csv": "975eea79644c8888fa70845b92df14d9c73a0219fee61f86c7367607a276d4b4",
+  "cache/datasets/stair-lab-fantastic-bugs-f352dfc/raw/lite_gsm_results_enhanced.pkl": "e1d2251b43f7b94a8709fde750e34469408d6e3c750001cdd9e5cbcf62984c94"
+ },
+ "passed": true,
+ "label": "separately implemented local validation",
+ "bootstrap": "independent paired label-stratified multinomial bootstrap, 2000 resamples, seed 20261202; intervals compared within 0.01",
+ "checks": [
+  {
+   "name": "input pickle sha256 equals the registered value",
+   "ok": true,
+   "detail": "e1d2251b43f7b94a8709fde750e34469408d6e3c750001cdd9e5cbcf62984c94"
+  },
+  {
+   "name": "raw matrix is 90 models by 997 items",
+   "ok": true,
+   "detail": "(90, 997)"
+  },
+  {
+   "name": "item ids unique and 16 hex digits",
+   "ok": true,
+   "detail": "792 unique of 792"
+  },
+  {
+   "name": "raw item ids from question text are unique",
+   "ok": true,
+   "detail": "997 of 997"
+  },
+  {
+   "name": "split rule: 205 development and 792 evaluation items",
+   "ok": true,
+   "detail": "205 development, 792 evaluation of 997"
+  },
+  {
+   "name": "development slice holds 22 invalid items",
+   "ok": true,
+   "detail": "22"
+  },
+  {
+   "name": "membership: eval rows are exactly the evaluation cohort",
+   "ok": true,
+   "detail": "0 extra, 0 missing"
+  },
+  {
+   "name": "no eval row belongs to the development slice",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "row order follows the raw matrix column order (stable-sort ties depend on it)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "labels match the raw platinum_label",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "proportion correct equals the raw 90-model column mean",
+   "ok": true,
+   "detail": "max abs error 0"
+  },
+  {
+   "name": "full-cohort score file lists the raw items in raw order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "eval signals equal the label-free full-matrix scores",
+   "ok": true,
+   "detail": "max abs error 0"
+  },
+  {
+   "name": "Gaussian Rank Mean recomputed from the three signals over 997 items",
+   "ok": true,
+   "detail": "max abs error 0"
+  },
+  {
+   "name": "n_eval",
+   "ok": true,
+   "detail": "recomputed 792, reported 792, tolerance 0"
+  },
+  {
+   "name": "n_invalid_eval",
+   "ok": true,
+   "detail": "recomputed 66, reported 66, tolerance 0"
+  },
+  {
+   "name": "primary AUROC Gaussian Rank Mean",
+   "ok": true,
+   "detail": "recomputed 0.8343976959679439, reported 0.8343976959679439, tolerance 1e-12"
+  },
+  {
+   "name": "primary AUROC proportion correct",
+   "ok": true,
+   "detail": "recomputed 0.7991902496034727, reported 0.7991902496034727, tolerance 1e-12"
+  },
+  {
+   "name": "primary endpoint Delta",
+   "ok": true,
+   "detail": "recomputed 0.03520744636447115, reported 0.03520744636447115, tolerance 1e-12"
+  },
+  {
+   "name": "mechanism check residual AUROC",
+   "ok": true,
+   "detail": "recomputed 0.6223599632690542, reported 0.6223599632690542, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC tetrachoric",
+   "ok": true,
+   "detail": "recomputed 0.843872610401536, reported 0.843872610401536, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity tetrachoric at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.5303030303030303, reported 0.5303030303030303, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity tetrachoric at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.6515151515151515, reported 0.6515151515151515, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity tetrachoric at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.803030303030303, reported 0.803030303030303, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 tetrachoric",
+   "ok": true,
+   "detail": "recomputed 0.675, reported 0.675, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC scalability_zij",
+   "ok": true,
+   "detail": "recomputed 0.8259036647466399, reported 0.8259036647466399, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity scalability_zij at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.5151515151515151, reported 0.5151515151515151, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity scalability_zij at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.6060606060606061, reported 0.6060606060606061, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity scalability_zij at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.7878787878787878, reported 0.7878787878787878, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 scalability_zij",
+   "ok": true,
+   "detail": "recomputed 0.625, reported 0.625, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC item_total_corr",
+   "ok": true,
+   "detail": "recomputed 0.823399282076968, reported 0.823399282076968, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity item_total_corr at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.48484848484848486, reported 0.48484848484848486, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity item_total_corr at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.6060606060606061, reported 0.6060606060606061, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity item_total_corr at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.7878787878787878, reported 0.7878787878787878, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 item_total_corr",
+   "ok": true,
+   "detail": "recomputed 0.6, reported 0.6, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC gr_mean",
+   "ok": true,
+   "detail": "recomputed 0.8343976959679439, reported 0.8343976959679439, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity gr_mean at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.5151515151515151, reported 0.5151515151515151, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity gr_mean at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.6060606060606061, reported 0.6060606060606061, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity gr_mean at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.7878787878787878, reported 0.7878787878787878, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 gr_mean",
+   "ok": true,
+   "detail": "recomputed 0.65, reported 0.65, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC scalability_zi",
+   "ok": true,
+   "detail": "recomputed 0.823503631354871, reported 0.823503631354871, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity scalability_zi at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.48484848484848486, reported 0.48484848484848486, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity scalability_zi at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.6060606060606061, reported 0.6060606060606061, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity scalability_zi at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.7878787878787878, reported 0.7878787878787878, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 scalability_zi",
+   "ok": true,
+   "detail": "recomputed 0.6, reported 0.6, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC prediction_variance",
+   "ok": true,
+   "detail": "recomputed 0.4945529676934636, reported 0.4945529676934636, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity prediction_variance at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.18181818181818182, reported 0.18181818181818182, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity prediction_variance at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.21212121212121213, reported 0.21212121212121213, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity prediction_variance at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.3333333333333333, reported 0.3333333333333333, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 prediction_variance",
+   "ok": true,
+   "detail": "recomputed 0.175, reported 0.175, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC fleiss_kappa",
+   "ok": true,
+   "detail": "recomputed 0.5, reported 0.5, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity fleiss_kappa at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.19696969696969696, reported 0.19696969696969696, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity fleiss_kappa at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.2727272727272727, reported 0.2727272727272727, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity fleiss_kappa at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.42424242424242425, reported 0.42424242424242425, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 fleiss_kappa",
+   "ok": true,
+   "detail": "recomputed 0.075, reported 0.075, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC proportion_correct",
+   "ok": true,
+   "detail": "recomputed 0.7991902496034727, reported 0.7991902496034727, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity proportion_correct at 0.1",
+   "ok": true,
+   "detail": "recomputed 0.45454545454545453, reported 0.45454545454545453, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity proportion_correct at 0.15",
+   "ok": true,
+   "detail": "recomputed 0.5303030303030303, reported 0.5303030303030303, tolerance 1e-12"
+  },
+  {
+   "name": "sensitivity proportion_correct at 0.3",
+   "ok": true,
+   "detail": "recomputed 0.696969696969697, reported 0.696969696969697, tolerance 1e-12"
+  },
+  {
+   "name": "precision at 40 proportion_correct",
+   "ok": true,
+   "detail": "recomputed 0.6, reported 0.6, tolerance 1e-12"
+  },
+  {
+   "name": "McNemar k",
+   "ok": true,
+   "detail": "recomputed 119, reported 119, tolerance 0"
+  },
+  {
+   "name": "McNemar only_gr_mean",
+   "ok": true,
+   "detail": "recomputed 9, reported 9, tolerance 0"
+  },
+  {
+   "name": "McNemar only_control",
+   "ok": true,
+   "detail": "recomputed 4, reported 4, tolerance 0"
+  },
+  {
+   "name": "McNemar discordant",
+   "ok": true,
+   "detail": "recomputed 13, reported 13, tolerance 0"
+  },
+  {
+   "name": "McNemar exact p",
+   "ok": true,
+   "detail": "recomputed 0.266845703125, reported 0.266845703125, tolerance 1e-12"
+  },
+  {
+   "name": "primary 95% interval from an independent bootstrap stream",
+   "ok": true,
+   "detail": "mine [-0.016657796978044877, 0.08760304491192925], reported [-0.015580912430086016, 0.0892653289089236], largest gap 0.0017"
+  },
+  {
+   "name": "primary 90% interval from an independent bootstrap stream",
+   "ok": true,
+   "detail": "mine [-0.008177852909257802, 0.08058477335336829], reported [-0.007556974705735042, 0.08109869354704065], largest gap 0.0006"
+  },
+  {
+   "name": "mechanism 95% interval from an independent bootstrap stream",
+   "ok": true,
+   "detail": "mine [0.549491297270223, 0.6934463436013022], reported [0.5507888805409467, 0.6950131480090158], largest gap 0.0016"
+  },
+  {
+   "name": "single signal minus control point tetrachoric",
+   "ok": true,
+   "detail": "recomputed 0.044682360798063314, reported 0.044682360798063314, tolerance 1e-12"
+  },
+  {
+   "name": "single signal minus control 95% interval tetrachoric",
+   "ok": true,
+   "detail": "mine [-0.00047661532682193004, 0.0923418064946991], reported [-0.00034043951915852487, 0.09286303113782456], largest gap 0.0005"
+  },
+  {
+   "name": "single signal minus control point scalability_zij",
+   "ok": true,
+   "detail": "recomputed 0.026713415143167163, reported 0.026713415143167163, tolerance 1e-12"
+  },
+  {
+   "name": "single signal minus control 95% interval scalability_zij",
+   "ok": true,
+   "detail": "mine [-0.02649558602554469, 0.08103295350196177], reported [-0.02578601093580424, 0.0816645275064694], largest gap 0.0007"
+  },
+  {
+   "name": "single signal minus control point item_total_corr",
+   "ok": true,
+   "detail": "recomputed 0.024209032473495262, reported 0.024209032473495262, tolerance 1e-12"
+  },
+  {
+   "name": "single signal minus control 95% interval item_total_corr",
+   "ok": true,
+   "detail": "mine [-0.031073388847149067, 0.08041311879121786], reported [-0.029129361799816247, 0.08245523415977954], largest gap 0.0020"
+  },
+  {
+   "name": "seed 1 rerun point equals the primary point",
+   "ok": true,
+   "detail": "recomputed 0.03520744636447115, reported 0.03520744636447115, tolerance 1e-12"
+  },
+  {
+   "name": "verdict follows the sealed rules from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive against inconclusive"
+  },
+  {
+   "name": "verdict follows the sealed rules from the independent intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "mechanism verdict follows the sealed rule",
+   "ok": true,
+   "detail": "supported"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two rows",
+   "rejected": true,
+   "failed_checks": [
+    "row order follows the raw matrix column order (stable-sort ties depend on it)"
+   ]
+  },
+  {
+   "name": "score change: raise one invalid item's Gaussian Rank Mean by 0.5",
+   "rejected": true,
+   "failed_checks": [
+    "Gaussian Rank Mean recomputed from the three signals over 997 items",
+    "primary AUROC Gaussian Rank Mean",
+    "primary endpoint Delta",
+    "AUROC gr_mean",
+    "seed 1 rerun point equals the primary point"
+   ]
+  },
+  {
+   "name": "score change: one control value lowered by one model",
+   "rejected": true,
+   "failed_checks": [
+    "proportion correct equals the raw 90-model column mean",
+    "eval signals equal the label-free full-matrix scores",
+    "primary AUROC proportion correct",
+    "primary endpoint Delta",
+    "AUROC proportion_correct",
+    "single signal minus control point tetrachoric"
+   ]
+  },
+  {
+   "name": "membership change: one evaluation item replaced by a development item id",
+   "rejected": true,
+   "failed_checks": [
+    "membership: eval rows are exactly the evaluation cohort",
+    "no eval row belongs to the development slice",
+    "row order follows the raw matrix column order (stable-sort ties depend on it)",
+    "proportion correct equals the raw 90-model column mean",
+    "eval signals equal the label-free full-matrix scores",
+    "Gaussian Rank Mean recomputed from the three signals over 997 items"
+   ]
+  },
+  {
+   "name": "membership change: one row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "membership: eval rows are exactly the evaluation cohort",
+    "row order follows the raw matrix column order (stable-sort ties depend on it)",
+    "n_eval",
+    "primary AUROC Gaussian Rank Mean",
+    "primary AUROC proportion correct",
+    "primary endpoint Delta"
+   ]
+  },
+  {
+   "name": "label flip: one invalid item marked valid",
+   "rejected": true,
+   "failed_checks": [
+    "labels match the raw platinum_label",
+    "n_invalid_eval",
+    "primary AUROC Gaussian Rank Mean",
+    "primary AUROC proportion correct",
+    "primary endpoint Delta",
+    "mechanism check residual AUROC"
+   ]
+  },
+  {
+   "name": "label flip: one valid item marked invalid",
+   "rejected": true,
+   "failed_checks": [
+    "labels match the raw platinum_label",
+    "n_invalid_eval",
+    "primary AUROC Gaussian Rank Mean",
+    "primary AUROC proportion correct",
+    "primary endpoint Delta",
+    "mechanism check residual AUROC"
+   ]
+  },
+  {
+   "name": "reported primary point shifted by 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint Delta"
+   ]
+  },
+  {
+   "name": "reported 95% lower bound moved above 0",
+   "rejected": true,
+   "failed_checks": [
+    "primary 95% interval from an independent bootstrap stream",
+    "verdict follows the sealed rules from the reported intervals"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.03520744636447115,
+  "auroc_gr_mean": 0.8343976959679439,
+  "auroc_control": 0.7991902496034727,
+  "residual_auroc": 0.6223599632690542,
+  "independent_ci95": [
+   -0.016657796978044877,
+   0.08760304491192925
+  ],
+  "independent_ci90": [
+   -0.008177852909257802,
+   0.08058477335336829
+  ],
+  "mcnemar_at_15pct": {
+   "k": 119,
+   "only_gr_mean": 9,
+   "only_control": 4,
+   "discordant": 13,
+   "p_exact": 0.266845703125
+  },
+  "n_eval": 792,
+  "n_invalid_eval": 66
+ },
+ "scope": "GSM8K evaluation cohort (792 items) and GSM8K-Platinum labels only"
+}

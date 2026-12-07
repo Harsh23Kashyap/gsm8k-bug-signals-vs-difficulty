@@ -1,0 +1,20 @@
+{
+ "ran": true,
+ "command": "cd toolkit && python3 -m prt heavy -- python3 -c \"import os; from prt import integrity; P=os.path.abspath('../projects/study-125'); integrity.run_with_receipt([P+'/environment/.venv/bin/python', P+'/scripts/run_extension.py'], P+'/results/receipts/extension-run1.json.gz', cwd=P, env={'HOME': os.environ['HOME'], 'PATH': '/usr/bin:/bin'})\"",
+ "run_from": "research root",
+ "started": "2026-12-02T02:38:11+0530",
+ "finished": "2026-12-02T02:54:07+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/extension.json",
+  "results/extension/eval_items.csv",
+  "results/extension/progress.jsonl"
+ ],
+ "receipts": 1,
+ "receipt_paths": [
+  "results/receipts/extension-run1.json.gz"
+ ],
+ "receipt_returncode": 0,
+ "receipt_seconds": 6.633,
+ "note": "started is when the command was launched; the job then waited for a shared heavy-queue slot, so about 949 of the 956 s between started and finished were queue wait. The runner wrote the first version of this file (ran, exit_code, outputs), kept unchanged in results/extension-run.runner.json."
+}
