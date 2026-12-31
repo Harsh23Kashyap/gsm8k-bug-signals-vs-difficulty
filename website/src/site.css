@@ -153,3 +153,6 @@ details li { margin-top: 8px; max-width: 68ch; }
   h2 { font-size: 1.5rem; }
   .saved, .chart, .bench-main { padding: 16px; }
 }
+
+.field { grid-template-columns: minmax(0, 1fr); }
+.field select { min-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; }
