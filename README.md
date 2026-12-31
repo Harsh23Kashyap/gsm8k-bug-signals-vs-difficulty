@@ -1,5 +1,7 @@
 # Is it the bug or the difficulty? A held-out check of benchmark-bug signals on GSM8K
 
+[Study website](https://harsh23kashyap.github.io/gsm8k-bug-signals-vs-difficulty/)
+
 This package reproduces part of Truong et al., "Fantastic Bugs and Where to Find Them in AI Benchmarks" (arXiv 2511.16842v1, NeurIPS 2025 Datasets and Benchmarks Track), and extends it with one registered comparison. The data is the authors' released GSM8K response matrix: 90 HELM LLMs answering 997 items, 88 of them marked invalid by GSM8K-Platinum.
 
 ## Question
