@@ -34,11 +34,12 @@
     <section class="first" aria-labelledby="question">
       <div class="lede">
         <h1 id="question">On GSM8K, is the paper's bug signal more than question difficulty?</h1>
-        <p class="lead">The paper ranks benchmark questions by how 90 LLMs answer them, so a reviewer reads the most suspicious questions first. On GSM8K its signals found invalid questions faster than its two baselines.</p>
-        <h2 class="label-h" id="result-h">Held-out result: 792 GSM8K items, 66 invalid</h2>
-        <p class="finding">On 792 held-out GSM8K items (66 marked invalid by GSM8K-Platinum), the Gaussian Rank Mean of the paper's three signals reached an AUROC of 0.834 against 0.799 for proportion correct, a difference of 0.035 (95% interval -0.016 to 0.089).</p>
-        <p class="verdict">By the rules registered before the run, the result is inconclusive: the 95% interval includes 0, so the target was missed, and the 90% interval (-0.008 to 0.081) reaches past the 0.07 tie margin.</p>
-        <p><a class="action" href="#bench">Open the 13 items the two rankings split</a></p>
+        <p class="finding">On 792 held-out GSM8K items, the paper’s combined signals scored <strong>0.834 AUROC</strong> for identifying invalid questions, versus <strong>0.799</strong> using difficulty alone. The interval included zero, so the gain remains uncertain.</p>
+        <p><a class="action" href="#bench">Review 13 invalid items the rankings disagreed on</a></p>
+        <details>
+          <summary>See the confidence intervals and review budget</summary>
+          <p>There were 66 invalid items. The 95% interval for the AUROC difference was −0.016 to +0.089. The 90% interval extended beyond the 0.07 tie margin. In the top 119 items, the combined ranking alone found nine invalid items and the difficulty ranking alone found four.</p>
+        </details>
       </div>
       <figure class="saved" id="saved-case" aria-labelledby="saved-title">
         <figcaption id="saved-title" class="saved-title">One saved held-out item</figcaption>
@@ -89,7 +90,7 @@
     </section>
     </div>
 
-    <section class="bench-section" id="bench" aria-labelledby="bench-h">
+    <section class="bench-section" id="bench" tabindex="-1" aria-labelledby="bench-h">
       <h2 id="bench-h">Review bench, 13 held-out items</h2>
       <p>With 119 of 792 items read, 9 invalid items are found only in Gaussian Rank Mean order and 4 only in proportion correct order. Open one, compare rankings and export a review slip.</p>
       <details id="bench-details" class="bench-details">
